@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مبادرة لأجل وطني أنافس</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* ألوان فاتحة وجذابة ومريحة */
+      --bg: #f6fbf9;         /* خلفية عامة فاتحة */
+      --card: #ffffff;       /* خلفية البطاقات */
+      --muted: #f0fff6;      /* بطاقات داعمة */
+      --accent: #0f9d58;     /* أخضر جذاب (سيُستخدم للعناوين الرئيسية) */
+      --accent-dark: #0b7b44;/* أخضر أغمق للعناوين */ 
+      --primary-text: #12343b; /* نص داكن مريح */
+      --soft: #e8f8ef;       /* ظل فاتح */
+      --outline: rgba(18,52,59,0.08);
+      --shadow: 0 6px 18px rgba(18,52,59,0.06);
+      --accent-2: #3aa6ff;   /* أزرق لطيف لمناطق تكميلية */
+      --highlight: #ffd49a;  /* لمسة محايدة دافئة */
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Cairo", system-ui, Arial, sans-serif;
+      background: linear-gradient(180deg,var(--bg),#ffffff);
+      color:var(--primary-text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:980px;
+    }
+
+    /* رأس الصفحة */
+    .hero{
+      background: linear-gradient(90deg,var(--muted),#ffffff);
+      border-radius:16px;
+      padding:26px;
+      box-shadow:var(--shadow);
+      border:1px solid var(--outline);
+      text-align:center;
+      margin-bottom:18px;
+    }
+    .title{
+      font-size:2rem;
+      font-weight:800;
+      color:var(--accent-dark); /* العنوان باللون الأخضر الداكن */
+      margin:0 0 8px 0;
+      letter-spacing:0.6px;
+    }
+    .motivation{
+      display:inline-block;
+      background:var(--accent-dark);
+      color:#fff; /* العبارة التحفيزية بخط أبيض */
+      padding:8px 14px;
+      border-radius:10px;
+      font-weight:600;
+      margin-bottom:10px;
+    }
+    .subline{
+      margin-top:10px;
+      font-size:0.98rem;
+      color:var(--primary-text);
+      opacity:0.95;
+    }
+    .coordinator{
+      margin-top:8px;
+      font-weight:600;
+      color:var(--primary-text);
+      opacity:0.85;
+      font-size:0.95rem;
+    }
+
+    /* منطقة العبارات التفاعلية */
+    .interactive-strip{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:stretch;
+      margin:18px 0;
+    }
+    .pledge{
+      flex:1 1 220px;
+      background:linear-gradient(180deg,#fff,#fbfffa);
+      border-radius:12px;
+      padding:16px;
+      box-shadow:var(--shadow);
+      border:1px solid var(--outline);
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .pledge svg{width:36px;height:36px;flex-shrink:0}
+    .pledge .text{font-weight:600}
+
+    /* مستطيلات المواضيع الرئيسية */
+    .topic{
+      background:var(--card);
+      border-radius:14px;
+      padding:18px;
+      margin-bottom:14px;
+      border:1px solid var(--outline);
+      box-shadow:var(--shadow);
+    }
+    .topic .topic-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:14px;
+      font-size:1.15rem;
+      font-weight:800; /* خط أعرض */
+      color:var(--accent-dark);
+    }
+
+    /* مستطيلات المجالات الصغيرة بعرض الصفحة */
+    .fields{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .field{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:12px 14px;
+      border-radius:10px;
+      background:linear-gradient(90deg,var(--soft),#ffffff);
+      border:1px solid var(--outline);
+      font-weight:700;
+      box-shadow: 0 8px 16px rgba(18,52,59,0.03);
+    }
+    /* تدرجات ألوان مختلفة لكل فئة (قابلة للتكرار) */
+    .c1{background: linear-gradient(90deg,#fff8f0,#fffefc)}
+    .c2{background: linear-gradient(90deg,#f7fff8,#f0fbff)}
+    .c3{background: linear-gradient(90deg,#fffaf6,#f8fff6)}
+    .c4{background: linear-gradient(90deg,#fbf8ff,#f6fbff)}
+    .c5{background: linear-gradient(90deg,#fffdf6,#f7fff3)}
+    .c6{background: linear-gradient(90deg,#fff7fb,#fdfbff)}
+    .c7{background: linear-gradient(90deg,#fff9ee,#fffdf8)}
+
+    /* قائمة النقاط داخل الحقل (للمبادرة بنقاطي) */
+    .points{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:6px;
+    }
+    .point{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:10px 12px;
+      border-radius:10px;
+      font-weight:700;
+      border:1px solid var(--outline);
+      background:linear-gradient(90deg,#ffffff,#fbfffd);
+    }
+    .point .label{display:flex;align-items:center;gap:10px}
+    .badge{
+      background:var(--accent-2);
+      color:#fff;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:800;
+      min-width:58px;
+      text-align:center;
+    }
+
+    /* شرط الفوز */
+    .winner{
+      margin-top:10px;
+      padding:18px;
+      border-radius:14px;
+      background:linear-gradient(90deg,#f2fff4,#ffffff);
+      border:2px solid var(--accent);
+      box-shadow:0 10px 22px rgba(15,157,88,0.06);
+      font-weight:900;
+      font-size:1.05rem;
+      color:var(--accent-dark);
+      text-align:center;
+    }
+
+    /* تذييل */
+    .footer{
+      margin-top:18px;
+      text-align:center;
+      font-weight:700;
+      color:var(--primary-text);
+      opacity:0.9;
+      font-size:0.95rem;
+      padding:12px;
+    }
+
+    /* تجاوب */
+    @media (max-width:640px){
+      .title{font-size:1.6rem}
+      .pledge svg{width:30px;height:30px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- رأس الصفحة -->
+    <header class="hero" role="banner" aria-label="رأس مبادرة أنافس">
+      <h1 class="title">مبادرة لأجل وطني <span style="white-space:nowrap">أنافس</span></h1>
+      <div class="motivation">نافِس — اختباراتنا الوطنية فرصة لبناء مستقبل أفضل للوطن</div>
+
+      <p class="subline">المتوسطة الثالثة عشر بعد المئة</p>
+      <p class="coordinator">منسقة المبادرة: أ. شريفة خواجي</p>
+    </header>
+
+    <!-- عبارات تحفيزية تفاعلية -->
+    <section class="interactive-strip" aria-label="عبارات تشجيعية">
+      <div class="pledge" title="لأجلك ولأجل وطني">
+        <!-- أيقونة قلب/وطن -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 21s-7-4.35-9-7.02C-0.2 9.6 3.2 4 8.5 6.5 10.8 7.8 12 10 12 10s1.2-2.2 3.5-3.5C20.8 4 24.2 9.6 21 13.98 19 16.65 12 21 12 21z" fill="url(#g1)"></path>
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#0f9d58"/>
+              <stop offset="1" stop-color="#3aa6ff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="text">أداؤك يعطي للوطن قوة</div>
+      </div>
+
+      <div class="pledge" title="ثقة وهمة">
+        <!-- أيقونة كتاب -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H19" stroke="#0b7b44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M21 4v14a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 18.5V4" stroke="#3aa6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="text">تعلم اليوم تثمر غداً</div>
+      </div>
+
+      <div class="pledge" title="مسؤولية ومشاركة">
+        <!-- أيقونة مجموعة/عائلة -->
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="9" cy="8" r="2.2" stroke="#0f9d58" stroke-width="1.6"></circle>
+          <circle cx="16" cy="8" r="2.2" stroke="#3aa6ff" stroke-width="1.6"></circle>
+          <path d="M3 20c1.8-4 7.3-4 9 0" stroke="#12343b" stroke-width="1.2" stroke-linecap="round"></path>
+        </svg>
+        <div class="text">أسرتي شريكتي في النجاح</div>
+      </div>
+    </section>
+
+    <!-- موضوع 1: مبادرة في بيتنا منافس -->
+    <article class="topic" aria-labelledby="topic1">
+      <div class="topic-title" id="topic1">
+        <!-- رمز صغير -->
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11.5L12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V11.5z" fill="#0b7b44"></path>
+        </svg>
+        مبادرة في بيتنا منافس
+      </div>
+
+      <div class="fields" role="list">
+        <div class="field c1" role="listitem">
+          <!-- أيقونة منشورات -->
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <rect x="4" y="4" width="12" height="16" rx="2" stroke="#0f9d58" stroke-width="1.4" fill="none"/>
+            <path d="M20 6h-2v12h2V6z" fill="#3aa6ff"/>
+          </svg>
+          منشورات توعوية
+        </div>
+
+        <div class="field c2" role="listitem">
+          <!-- أيقونة تحدي العائلات -->
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.2" stroke="#0f9d58" stroke-width="1.2" fill="none"/>
+            <path d="M13 11h6v8h-6z" stroke="#3aa6ff" stroke-width="1.2" fill="#fff"/>
+          </svg>
+          تحدي العائلات
+        </div>
+
+        <div class="field c3" role="listitem">
+          <!-- أيقونة شرح المهارات -->
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path d="M12 2v20" stroke="#0b7b44" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M4 8h16" stroke="#3aa6ff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          شرح المهارات
+        </div>
+
+        <div class="field c4" role="listitem">
+          <!-- أيقونة فيديو -->
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="6" width="15" height="12" rx="2" stroke="#0f9d58" stroke-width="1.4" fill="none"/>
+            <path d="M20 8v8l3-4-3-4z" fill="#3aa6ff"/>
+          </svg>
+          مقاطع فيديو
+        </div>
+
+        <div class="field c5" role="listitem">
+          <!-- أيقونة إنفوجرافيك -->
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <rect x="4" y="6" width="4" height="12" rx="1" fill="#0f9d58"/>
+            <rect x="10" y="8" width="4" height="10" rx="1" fill="#3aa6ff"/>
+            <rect x="16" y="10" width="4" height="8" rx="1" fill="#ffd49a"/>
+          </svg>
+          تصميم انفوجرافيك
+        </div>
+
+        <div class="field c6" role="listitem">
+          <!-- أيقونة تكريم -->
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path d="M12 2l2.2 4.6L19 8l-3.6 3L16 20l-4-2.2L8 20l.6-9L5 8l4.8-1.4L12 2z" fill="#0f9d58"/>
+          </svg>
+          التكريم
+        </div>
+
+        <div class="field c7" role="listitem">
+          <!-- أيقونة قياس الأثر -->
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" stroke="#3aa6ff" stroke-width="1.4" fill="none"/>
+            <path d="M12 8v4l3 2" stroke="#0f9d58" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          قياس الأثر
+        </div>
+      </div>
+    </article>
+
+    <!-- موضوع 2: مبادرة بنقاطي أنافس -->
+    <article class="topic" aria-labelledby="topic2">
+      <div class="topic-title" id="topic2">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2z" fill="#3aa6ff"/>
+        </svg>
+        مبادرة بنقاطي أنافس
+      </div>
+
+      <div class="fields" role="list">
+        <!-- الحقول الصغيرة مع نقاط -->
+        <div class="point" style="background:linear-gradient(90deg,#fff,#f7fff9);">
+          <div class="label">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M4 4h16v6H4z" stroke="#0f9d58" stroke-width="1.4" fill="none"/>
+              <path d="M4 12h10v8H4z" stroke="#3aa6ff" stroke-width="1.4" fill="none"/>
+            </svg>
+            إرسال سؤال في قنوات التليجرام أو في الإذاعة المدرسية
+          </div>
+          <div class="badge">2 نقاط</div>
+        </div>
+
+        <div class="point">
+          <div class="label">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <rect x="3" y="5" width="14" height="14" rx="2" stroke="#0f9d58" stroke-width="1.4" fill="none"/>
+              <circle cx="18" cy="12" r="3" fill="#3aa6ff"/>
+            </svg>
+            أداء الاختبار الإلكتروني
+          </div>
+          <div class="badge">3 نقاط</div>
+        </div>
+
+        <div class="point" style="background:linear-gradient(90deg,#fff8f3,#fff);">
+          <div class="label">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M5 4h14v10H5z" stroke="#0f9d58" stroke-width="1.4" fill="none"/>
+              <path d="M9 14v6l6-3-6-3z" fill="#3aa6ff"/>
+            </svg>
+            شرح سؤال وطريقة حله في مقطع فيديو
+          </div>
+          <div class="badge">5 نقاط</div>
+        </div>
+
+        <div class="point" style="background:linear-gradient(90deg,#f6fbff,#fff);">
+          <div class="label">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M4 7h16v11H4z" stroke="#0f9d58" stroke-width="1.4" fill="none"/>
+              <path d="M8 7v-2a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="#3aa6ff" stroke-width="1.4" fill="none"/>
+            </svg>
+            إقامة ورشة تدريبية مصغرة
+          </div>
+          <div class="badge">10 نقاط</div>
+        </div>
+
+        <div class="point" style="background:linear-gradient(90deg,#fffdf4,#fff);">
+          <div class="label">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M3 3h18v6H3z" stroke="#0f9d58" stroke-width="1.4" fill="none"/>
+              <path d="M3 11h9v10H3z" stroke="#3aa6ff" stroke-width="1.4" fill="none"/>
+            </svg>
+            الحصول على الدرجة النهائية في الاختبار القصير
+          </div>
+          <div class="badge">10 نقاط</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- شرط الفوز -->
+    <section class="winner" role="status" aria-label="شرط الفوز">
+      الحصول على 40 نقطة وأكثر شرطاً للفوز
+    </section>
+
+    <!-- تذييل مع أسماء المنفذين والمديرة -->
+    <footer class="footer" aria-label="من نفذ المبادرة والمديرة">
+      تنفيذ: معلمات العلوم والرياضيات ولغتي<br/>
+      مديرة المدرسة: أ. مزنة المولد
+    </footer>
+
+  </div>
+</body>
+</html>
